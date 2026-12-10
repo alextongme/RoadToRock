@@ -735,15 +735,172 @@ body {
   text-align: center;
   padding: 2rem;
   max-width: 480px;
+  width: 100%;
   margin-block: auto;
 }
 
-.result-icon {
-  font-size: 4rem;
-  margin-bottom: 1.5rem;
+/* Ticket stub. Each half cuts its own semicircle notches at the
+   perforation with a mask, so the notches stay see-through over the video
+   whatever height the setlist grows to. Flat and opaque: no shadow. */
+.ticket {
+  --notch: 12px;
+  margin-bottom: 2rem;
   opacity: 0;
-  transform: scale(0.5);
-  animation: popIn 0.6s var(--ease-out-back) 0.2s forwards;
+  animation: fadeUp 0.8s var(--ease-out-expo) 0.2s forwards;
+}
+
+.ticket-main,
+.ticket-stub {
+  background: var(--bg-card);
+}
+
+.ticket-main {
+  padding: 2rem 2rem 1.75rem;
+  border-radius: 12px 12px 0 0;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+.ticket-stub {
+  position: relative;
+  padding: 1.5rem 2rem 1.75rem;
+  border-radius: 0 0 12px 12px;
+  text-align: left;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* the perforation between the notches */
+.ticket-stub::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: calc(var(--notch) + 8px);
+  right: calc(var(--notch) + 8px);
+  border-top: 2px dashed var(--border-light);
+}
+
+.ticket-kicker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.setlist-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.setlist {
+  list-style: none;
+}
+
+.setlist-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.setlist-row:last-child {
+  border-bottom: none;
+}
+
+.setlist-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.setlist-artist {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.setlist-mark {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.setlist-row.correct .setlist-mark { color: var(--green); }
+.setlist-row.wrong .setlist-mark { color: var(--red-glow); }
+
+/* Wide screens: a landscape ticket with the stub on the right, so the whole
+   result and Play Again fit on one screen */
+@media (min-width: 900px) {
+  .result-content {
+    max-width: 860px;
+  }
+
+  .ticket {
+    display: flex;
+  }
+
+  .ticket-main {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    border-radius: 12px 0 0 12px;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+
+  .ticket-stub {
+    flex: 1;
+    padding: 2rem 2rem 1.75rem;
+    border-radius: 0 12px 12px 0;
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+      radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  }
+
+  .ticket-stub::before {
+    top: calc(var(--notch) + 8px);
+    bottom: calc(var(--notch) + 8px);
+    left: 0;
+    right: auto;
+    border-top: none;
+    border-left: 2px dashed var(--border-light);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .result-title {
@@ -791,7 +948,6 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text-secondary);
-  margin-bottom: 2.5rem;
   opacity: 0;
   animation: fadeUp 0.8s var(--ease-out-expo) 0.8s forwards;
 }
@@ -835,17 +991,6 @@ body {
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: blur(0);
-  }
-}
-
-@keyframes popIn {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -1042,11 +1187,6 @@ body {
     font-size: 3.5rem;
   }
 
-  .result-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-  }
-
   .result-title {
     font-size: clamp(1.5rem, 6vw, 2.5rem);
     margin-bottom: 1rem;
@@ -1054,7 +1194,14 @@ body {
 
   .result-message {
     font-size: 0.9rem;
-    margin-bottom: 2rem;
+  }
+
+  .ticket-main {
+    padding: 1.5rem 1.25rem 1.25rem;
+  }
+
+  .ticket-stub {
+    padding: 1.25rem 1.25rem 1.25rem;
   }
 
   .play-again-button {
@@ -1251,11 +1398,6 @@ body {
     max-width: 380px;
   }
 
-  .result-icon {
-    font-size: 2rem;
-    margin-bottom: 0.5rem;
-  }
-
   .result-title {
     font-size: clamp(1.2rem, 5vh, 2rem);
     margin-bottom: 0.75rem;
@@ -1267,7 +1409,6 @@ body {
   }
 
   .result-message {
-    margin-bottom: 1rem;
     font-size: 0.85rem;
   }
 

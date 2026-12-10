@@ -6,38 +6,38 @@ const SONGS = {
   easy: [
     { file: './easy/LedZeppelin.m4a', answers: ['LED ZEPPELIN', 'ZEPPELIN', 'LED ZEP'] },
     { file: './easy/Kansas.m4a', answers: ['KANSAS'] },
-    { file: './easy/TheEagles.m4a', answers: ['EAGLES', 'THE EAGLES'] },
-    { file: './easy/RollingStones.m4a', answers: ['ROLLING STONES', 'THE ROLLING STONES', 'STONES'] },
+    { file: './easy/TheEagles.m4a', name: 'The Eagles', answers: ['EAGLES', 'THE EAGLES'] },
+    { file: './easy/RollingStones.m4a', name: 'The Rolling Stones', answers: ['ROLLING STONES', 'THE ROLLING STONES', 'STONES'] },
     { file: './easy/Heart.m4a', answers: ['HEART'] },
     { file: './easy/RodStewart.m4a', answers: ['ROD STEWART', 'ROD STEWERT'] },
     { file: './easy/BlackSabbath.m4a', answers: ['BLACK SABBATH', 'BLACK SABATH'] },
     { file: './easy/LynyrdSkynyrd.m4a', answers: ['LYNYRD SKYNYRD', 'LYNARD SKYNARD', 'LYNARD SKYNYRD', 'LYNYRD SKYNARD', 'LYNRD SKYNRD'] },
     { file: './easy/PinkFloyd.m4a', answers: ['PINK FLOYD', 'PINK FLOID'] },
-    { file: './easy/TheHollies.m4a', answers: ['HOLLIES', 'THE HOLLIES'] },
+    { file: './easy/TheHollies.m4a', name: 'The Hollies', answers: ['HOLLIES', 'THE HOLLIES'] },
   ],
   medium: [
-    { file: './medium/acdc.m4a', answers: ['AC/DC', 'ACDC', 'AC DC', 'AC-DC'] },
-    { file: './medium/BlueOysterCult.m4a', answers: ['BLUE OYSTER CULT', 'BLUE OISTER CULT', 'BLUE OYSTER CULT'] },
+    { file: './medium/acdc.m4a', name: 'AC/DC', answers: ['AC/DC', 'ACDC', 'AC DC', 'AC-DC'] },
+    { file: './medium/BlueOysterCult.m4a', name: 'Blue Öyster Cult', answers: ['BLUE OYSTER CULT', 'BLUE OISTER CULT', 'BLUE OYSTER CULT'] },
     { file: './medium/boston.m4a', answers: ['BOSTON'] },
     { file: './medium/creedence.m4a', answers: ['CREEDENCE CLEARWATER REVIVAL', 'CCR', 'CREEDENCE', 'CREDENCE CLEARWATER REVIVAL', 'CREDENCE'] },
     { file: './medium/jimihendrix.m4a', answers: ['JIMI HENDRIX', 'JIMMY HENDRIX', 'JIMI HENDRICKS', 'JIMMY HENDRICKS', 'HENDRIX'] },
     { file: './medium/scorpions.m4a', answers: ['SCORPIONS', 'THE SCORPIONS'] },
-    { file: './medium/theanimals.m4a', answers: ['ANIMALS', 'THE ANIMALS'] },
-    { file: './medium/thekinks.m4a', answers: ['KINKS', 'THE KINKS'] },
-    { file: './medium/thewho.m4a', answers: ['WHO', 'THE WHO'] },
-    { file: './medium/zztop.m4a', answers: ['ZZ TOP', 'ZZTOP', 'Z Z TOP'] },
+    { file: './medium/theanimals.m4a', name: 'The Animals', answers: ['ANIMALS', 'THE ANIMALS'] },
+    { file: './medium/thekinks.m4a', name: 'The Kinks', answers: ['KINKS', 'THE KINKS'] },
+    { file: './medium/thewho.m4a', name: 'The Who', answers: ['WHO', 'THE WHO'] },
+    { file: './medium/zztop.m4a', name: 'ZZ Top', answers: ['ZZ TOP', 'ZZTOP', 'Z Z TOP'] },
   ],
   hard: [
     { file: './hard/badcompany.m4a', answers: ['BAD COMPANY', 'BAD CO'] },
     { file: './hard/bobdylan.m4a', answers: ['BOB DYLAN', 'DYLAN', 'BOB DILLON'] },
     { file: './hard/cream.m4a', answers: ['CREAM'] },
-    { file: './hard/derekandthedominoes.m4a', answers: ['DEREK AND THE DOMINOES', 'DEREK & THE DOMINOES', 'DEREK AND THE DOMINOS', 'DEREK & THE DOMINOS'] },
+    { file: './hard/derekandthedominoes.m4a', name: 'Derek and the Dominos', answers: ['DEREK AND THE DOMINOES', 'DEREK & THE DOMINOES', 'DEREK AND THE DOMINOS', 'DEREK & THE DOMINOS'] },
     { file: './hard/fleetwoodmac.m4a', answers: ['FLEETWOOD MAC', 'FLEETWOOD MACK', 'FLEETWOOD'] },
     { file: './hard/goldenearring.m4a', answers: ['GOLDEN EARRING', 'GOLDEN EARING', 'GOLDEN EAR RING'] },
     { file: './hard/joewalsh.m4a', answers: ['JOE WALSH', 'JOE WALSCH'] },
     { file: './hard/loureed.m4a', answers: ['LOU REED', 'LOU READ'] },
     { file: './hard/steppenwolf.m4a', answers: ['STEPPENWOLF', 'STEPPEN WOLF', 'STEPPINWOLF'] },
-    { file: './hard/theyardbirds.m4a', answers: ['YARDBIRDS', 'THE YARDBIRDS', 'YARD BIRDS', 'THE YARD BIRDS'] },
+    { file: './hard/theyardbirds.m4a', name: 'The Yardbirds', answers: ['YARDBIRDS', 'THE YARDBIRDS', 'YARD BIRDS', 'THE YARD BIRDS'] },
   ],
 };
 
@@ -154,10 +154,11 @@ function checkAnswer(input, acceptedAnswers) {
   return false;
 }
 
-function getDisplayName(answers) {
-  // Return the first (canonical) answer in title case
-  const name = answers[0];
-  return name.split(' ').map(w =>
+function getDisplayName(song) {
+  // The band's own spelling where title case gets it wrong (AC/DC, The Who);
+  // otherwise the first (canonical) answer in title case
+  if (song.name) return song.name;
+  return song.answers[0].split(' ').map(w =>
     w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()
   ).join(' ');
 }
@@ -374,7 +375,7 @@ function submitAnswer() {
   if (isCorrect) {
     feedback.textContent = 'Correct!';
   } else {
-    feedback.textContent = `It was ${getDisplayName(acceptedAnswers)}`;
+    feedback.textContent = `It was ${getDisplayName(state.songs[state.round])}`;
   }
 
   // Update progress
@@ -407,7 +408,7 @@ function endGame() {
 
   const won = state.strikes < MAX_STRIKES;
 
-  $('#result-icon').textContent = won ? '\u26A1' : '\uD83D\uDCA5';
+  $('#ticket-level').textContent = state.difficulty.toUpperCase();
   const titleEl = $('#result-title');
   titleEl.textContent = won ? 'ROCK STAR' : 'GAME OVER';
   titleEl.className = 'result-title ' + (won ? 'win' : 'lose');
@@ -426,6 +427,29 @@ function endGame() {
         'Keep listening, keep learning.',
       ];
   $('#result-message').textContent = messages[Math.floor(Math.random() * messages.length)];
+
+  // The setlist: every song that played, in order, with the band's name
+  const setlist = $('#setlist');
+  setlist.innerHTML = '';
+  state.results.forEach((result, i) => {
+    const row = document.createElement('li');
+    row.className = 'setlist-row ' + result;
+    const num = document.createElement('span');
+    num.className = 'setlist-num';
+    num.textContent = String(i + 1).padStart(2, '0');
+    const artist = document.createElement('span');
+    artist.className = 'setlist-artist';
+    artist.textContent = getDisplayName(state.songs[i]);
+    const mark = document.createElement('span');
+    mark.className = 'setlist-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = result === 'correct' ? '✓' : '✗';
+    const said = document.createElement('span');
+    said.className = 'visually-hidden';
+    said.textContent = result === 'correct' ? ', got it' : ', missed';
+    row.append(num, artist, mark, said);
+    setlist.appendChild(row);
+  });
 
   // Swap video on win
   const gameVid = $('#gamevid');
