@@ -19,7 +19,6 @@
   <video id="gamevid" class="hidden" playsinline autoplay muted loop poster="images/poster-game.jpg">
     <source src="ledzeppelin.webm" type="video/webm" media="(min-width: 641px)">
   </video>
-  <canvas id="noise-canvas"></canvas>
   <div class="grain-overlay"></div>
   <div class="vignette"></div>
 
@@ -118,7 +117,7 @@
       </div>
 
       <div class="answer-zone">
-        <div class="answer-feedback" id="answer-feedback"></div>
+        <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></div>
         <form id="answer-form" autocomplete="off">
           <div class="answer-input-wrap">
             <input type="text" id="answer-input" placeholder="Name the artist..." autocomplete="off" spellcheck="false" disabled>
@@ -142,14 +141,24 @@
   <!-- RESULT SCREEN -->
   <section id="result" class="screen">
     <div class="result-content">
-      <div class="result-icon" id="result-icon"></div>
-      <h2 class="result-title" id="result-title"></h2>
-      <div class="result-score-display">
-        <span class="result-score-num" id="result-score">0</span>
-        <span class="result-score-sep">/</span>
-        <span class="result-score-total">10</span>
+      <!-- The result is a ticket stub: the score on top, the songs that
+           played tonight on the tear-off below the perforation -->
+      <div class="ticket">
+        <div class="ticket-main">
+          <div class="ticket-kicker">ADMIT ONE <span class="dot"></span> <span id="ticket-level">EASY</span></div>
+          <h2 class="result-title" id="result-title"></h2>
+          <div class="result-score-display">
+            <span class="result-score-num" id="result-score">0</span>
+            <span class="result-score-sep">/</span>
+            <span class="result-score-total">10</span>
+          </div>
+          <p class="result-message" id="result-message"></p>
+        </div>
+        <div class="ticket-stub">
+          <div class="setlist-label">TONIGHT'S SETLIST</div>
+          <ol class="setlist" id="setlist"></ol>
+        </div>
       </div>
-      <p class="result-message" id="result-message"></p>
       <button id="play-again-btn" class="play-again-button">PLAY AGAIN</button>
     </div>
   </section>

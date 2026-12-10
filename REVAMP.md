@@ -18,7 +18,7 @@ Complete revamp of a classic rock music trivia game, originally built in 2016 as
 
 ### Video → CSS Backgrounds
 - **Before:** 3 video files (.mp4, .webm, .ogv) totaling ~110MB used as blurred backgrounds
-- **After:** CSS noise texture canvas + grain overlay + vignette — ~0KB, more performant, more atmospheric
+- **After:** CSS grain overlay + vignette — ~0KB, more performant, more atmospheric
 - The videos added little visual value (they were blurred to near-solid) but bloated the repo significantly
 
 ### Audio Assets Kept In-Repo
@@ -44,10 +44,9 @@ Inspired by the atmosphere of a dimly lit concert venue — warm amber stage lig
 - Text hierarchy: #e8e0d4 → #8a8070 → #5a5448 (warm-tinted grays)
 
 ### Visual Effects
-- **Noise canvas:** Subtle animated noise texture via `<canvas>`
 - **Grain overlay:** SVG feTurbulence filter as CSS background
 - **Vignette:** Radial gradient darkening edges
-- All three layer to create depth without video files
+- Both layer to create depth over the blurred video
 
 ### Responsive Design
 - Fluid typography with `clamp()`
