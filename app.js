@@ -70,36 +70,6 @@ const screens = {
   result: $('#result'),
 };
 
-// ---- Noise background ----
-function initNoise() {
-  const canvas = $('#noise-canvas');
-  const ctx = canvas.getContext('2d');
-  let w, h;
-
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = window.innerHeight;
-  }
-
-  function draw() {
-    const imageData = ctx.createImageData(w, h);
-    const data = imageData.data;
-    for (let i = 0; i < data.length; i += 4) {
-      const v = Math.random() * 255;
-      data[i] = v;
-      data[i + 1] = v;
-      data[i + 2] = v;
-      data[i + 3] = 255;
-    }
-    ctx.putImageData(imageData, 0, 0);
-  }
-
-  resize();
-  draw();
-  window.addEventListener('resize', () => { resize(); draw(); });
-  setInterval(draw, 150);
-}
-
 // ---- Waveform bars ----
 function initWaveform() {
   const container = $('.wave-bars');
@@ -110,9 +80,16 @@ function initWaveform() {
     bar.className = 'wave-bar';
     const h = 4 + Math.random() * 24;
     bar.style.setProperty('--wave-h', h + 'px');
-    bar.style.animationDelay = (Math.random() * 0.8) + 's';
     container.appendChild(bar);
   }
+}
+
+// The bars light up left to right as the clip plays, so they show how much
+// of the one listen is left rather than bouncing for show
+function showClipProgress(fraction) {
+  const bars = $$('.wave-bar');
+  const lit = Math.round(Math.min(Math.max(fraction, 0), 1) * bars.length);
+  bars.forEach((bar, i) => bar.classList.toggle('played', i < lit));
 }
 
 // ---- Progress markers ----
@@ -280,14 +257,22 @@ function loadRound() {
 
   // Reset waveform
   $('.waveform').classList.remove('active');
+  showClipProgress(0);
 
   // Load audio
   if (state.currentAudio) {
     state.currentAudio.pause();
     state.currentAudio = null;
   }
-  state.currentAudio = new Audio(state.songs[state.round].file);
-  state.currentAudio.addEventListener('ended', () => {
+  const audio = new Audio(state.songs[state.round].file);
+  state.currentAudio = audio;
+  audio.addEventListener('timeupdate', () => {
+    if (state.currentAudio === audio && audio.duration) {
+      showClipProgress(audio.currentTime / audio.duration);
+    }
+  });
+  audio.addEventListener('ended', () => {
+    showClipProgress(1);
     state.isPlaying = false;
     $('#play-btn').classList.remove('is-playing');
     $('.waveform').classList.remove('active');
@@ -477,7 +462,6 @@ function endGame() {
 
 // ---- Event listeners ----
 document.addEventListener('DOMContentLoaded', () => {
-  initNoise();
   initWaveform();
 
   // Disable buttons initially

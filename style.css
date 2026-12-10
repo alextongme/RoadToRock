@@ -91,14 +91,6 @@ body {
 }
 
 /* ---- Atmospheric Layers ---- */
-#noise-canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.04;
-}
-
 .grain-overlay {
   position: fixed;
   inset: 0;
@@ -535,7 +527,6 @@ body {
 
 .play-button.is-playing {
   border-color: var(--gold);
-  animation: pulse-glow 2s ease-in-out infinite;
 }
 
 .play-button:disabled {
@@ -563,7 +554,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0.3;
+  opacity: 0.5;
   transition: opacity 0.4s;
 }
 
@@ -581,14 +572,14 @@ body {
 .wave-bar {
   width: 3px;
   border-radius: 2px;
-  background: var(--gold-dim);
-  height: 4px;
+  background: var(--border-light);
+  height: var(--wave-h, 12px);
+  max-height: 100%;
   transition: background 0.3s;
 }
 
-.waveform.active .wave-bar {
+.wave-bar.played {
   background: var(--gold);
-  animation: waveAnim 0.8s ease-in-out infinite alternate;
 }
 
 /* Answer Zone */
@@ -994,19 +985,6 @@ body {
   }
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 20px rgba(212, 160, 41, 0.15);
-  }
-  50% {
-    box-shadow: 0 0 40px rgba(212, 160, 41, 0.3);
-  }
-}
-
-@keyframes waveAnim {
-  0% { height: 4px; }
-  100% { height: var(--wave-h, 20px); }
-}
 
 /* ============================================
    RESPONSIVE
