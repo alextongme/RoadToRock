@@ -174,14 +174,18 @@ function showScreen(name) {
   if (name === 'landing') {
     introVid.classList.remove('hidden');
     gameVid.classList.add('hidden');
-    // Reset game video for next play
-    gameVid.src = 'ledzeppelin.webm';
+    // Reset game video for next play: drop the win clip's src so the
+    // <source> list applies again (phones have no matching source)
+    if (gameVid.hasAttribute('src')) {
+      gameVid.removeAttribute('src');
+      gameVid.load();
+    }
     gameVid.muted = true;
     gameVid.classList.remove('unblurred');
   } else if (name === 'game') {
     introVid.classList.add('hidden');
     gameVid.classList.remove('hidden');
-    gameVid.play();
+    gameVid.play().catch(() => {});
   } else if (name === 'result') {
     introVid.classList.add('hidden');
     gameVid.classList.remove('hidden');
@@ -431,7 +435,11 @@ function endGame() {
     gameVid.muted = false;
     gameVid.volume = 0.8;
     gameVid.classList.add('unblurred');
-    gameVid.play();
+    gameVid.play().catch(() => {
+      // iOS blocks sound outside a tap (the last one was 1.6s ago): play muted
+      gameVid.muted = true;
+      gameVid.play().catch(() => {});
+    });
   }
 
   // Reset animations by re-rendering
