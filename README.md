@@ -37,3 +37,7 @@ npx serve .
 ## Architecture
 
 See [REVAMP.md](./REVAMP.md) for detailed architecture decisions, design system, and technical tradeoffs.
+
+## License
+
+[MIT](./LICENSE) for the code. The song clips and the video footage belong to their owners and are not covered.
