@@ -2,6 +2,10 @@
 
 A classic rock music trivia game. Listen to song clips and name the artist — 10 rounds, 3 strikes, and you're out.
 
+**Live demo: https://alextongme.github.io/RoadToRock/**
+
+![Road to Rock's start screen: the title over concert footage, a name field and three difficulty levels](./images/screenshot.jpg)
+
 ## How to Play
 
 1. Enter your name and select a difficulty level
