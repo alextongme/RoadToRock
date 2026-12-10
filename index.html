@@ -12,11 +12,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <video id="bgvid" playsinline autoplay muted loop>
-    <source src="IntroVideosmall.webm" type="video/webm">
+  <!-- Phones hide these videos, so the sources only load above 640px wide -->
+  <video id="bgvid" playsinline autoplay muted loop poster="images/poster-intro.jpg">
+    <source src="IntroVideosmall.webm" type="video/webm" media="(min-width: 641px)">
   </video>
-  <video id="gamevid" class="hidden" playsinline autoplay muted loop>
-    <source src="ledzeppelin.webm" type="video/webm">
+  <video id="gamevid" class="hidden" playsinline autoplay muted loop poster="images/poster-game.jpg">
+    <source src="ledzeppelin.webm" type="video/webm" media="(min-width: 641px)">
   </video>
   <canvas id="noise-canvas"></canvas>
   <div class="grain-overlay"></div>
