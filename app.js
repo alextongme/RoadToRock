@@ -243,6 +243,15 @@ function loadRound() {
   playBtn.disabled = false;
   $('.play-text').textContent = 'LISTEN';
 
+  // Submitting disables the answer field, which drops keyboard focus to the
+  // page, so the next Tab skipped past the play button to the corner links.
+  // Hand focus to the play button instead (also on the first round, when
+  // focus is still on the hidden difficulty button).
+  const focused = document.activeElement;
+  if (!focused || focused === document.body || focused.disabled || !screens.game.contains(focused)) {
+    playBtn.focus();
+  }
+
   // Reset answer input
   const input = $('#answer-input');
   const submitBtn = $('#submit-btn');
