@@ -273,35 +273,9 @@ body {
   transition: opacity 0.3s;
 }
 
-.diff-btn:hover {
-  border-color: var(--gold-dim);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
-}
-
-.diff-btn:hover::before {
-  opacity: 1;
-}
-
-.diff-btn:active {
-  transform: translateY(0);
-}
-
 .diff-btn:disabled {
   opacity: 0.25;
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.diff-btn:disabled:hover {
-  border-color: var(--border);
-  transform: none;
-  box-shadow: none;
-}
-
-.diff-btn:disabled:hover::before {
-  opacity: 0;
 }
 
 .name-required-hint {
@@ -540,16 +514,6 @@ body {
   transition: border-color 0.4s;
 }
 
-.play-button:hover {
-  border-color: var(--gold);
-  box-shadow: 0 0 40px rgba(212, 160, 41, 0.15);
-  transform: scale(1.05);
-}
-
-.play-button:hover::before {
-  border-color: rgba(212, 160, 41, 0.2);
-}
-
 .play-button:active {
   transform: scale(0.97);
 }
@@ -668,8 +632,8 @@ body {
 }
 
 .answer-input-wrap:focus-within {
-  border-color: var(--gold-dim);
-  box-shadow: 0 0 30px rgba(212, 160, 41, 0.06);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 160, 41, 0.22);
 }
 
 #answer-input {
@@ -710,11 +674,6 @@ body {
 .submit-button svg {
   width: 18px;
   height: 18px;
-}
-
-.submit-button:hover:not(:disabled) {
-  background: var(--gold-bright);
-  transform: scale(1.08);
 }
 
 .submit-button:disabled {
@@ -850,12 +809,6 @@ body {
   transition: all 0.3s var(--ease-out-expo);
   opacity: 0;
   animation: fadeUp 0.8s var(--ease-out-expo) 1s forwards;
-}
-
-.play-again-button:hover {
-  background: var(--gold);
-  color: var(--bg-deep);
-  box-shadow: 0 0 30px rgba(212, 160, 41, 0.2);
 }
 
 /* ============================================
@@ -1334,16 +1287,6 @@ body {
     height: 48px;
   }
 
-  .play-button:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
-  .diff-btn:hover {
-    transform: none;
-    box-shadow: none;
-  }
-
   .play-button:active {
     transform: scale(0.95);
   }
@@ -1351,10 +1294,6 @@ body {
   .diff-btn:active {
     transform: scale(0.98);
     border-color: var(--gold-dim);
-  }
-
-  .corner-link:hover {
-    transform: none;
   }
 }
 
@@ -1400,13 +1339,8 @@ body {
   padding: 6px;
   margin: -6px;
   color: var(--text-muted);
-  transition: color 0.3s ease, transform 0.3s ease;
+  transition: color 0.3s ease;
   text-decoration: none;
-}
-
-.corner-link:hover {
-  color: var(--gold);
-  transform: scale(1.15);
 }
 
 .corner-link img {
@@ -1417,16 +1351,41 @@ body {
   transition: opacity 0.3s ease;
 }
 
-.corner-link:hover img {
-  opacity: 1;
-}
-
 /* Rhino home link: on hover it changes colour and grazes (the head dips,
    chews twice and comes back up, the same move as on alextong.me). The graze
    is the <animate> inside the path, started from JS on mouse hover only and
    skipped for reduced motion. The colour also shows on keyboard focus. */
 .rhino-link path { transition: fill 0.3s ease; }
+
+/* ============================================
+   HOVER AND FOCUS
+   One focus ring for everything. Hover styles apply only where there is a
+   mouse, and each one is repeated on :focus-visible so keyboard users see the
+   same change. Colour and border only: nothing lifts, scales or glows.
+   ============================================ */
+:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+.diff-btn:not(:disabled):focus-visible { border-color: var(--gold-dim); }
+.diff-btn:not(:disabled):focus-visible::before { opacity: 1; }
+.play-button:focus-visible { border-color: var(--gold); }
+.play-button:focus-visible::before { border-color: rgba(212, 160, 41, 0.2); }
+.submit-button:not(:disabled):focus-visible { background: var(--gold-bright); }
+.play-again-button:focus-visible { background: var(--gold); color: var(--bg-deep); }
+.corner-link:focus-visible { color: var(--gold); }
+.corner-link:focus-visible img { opacity: 1; }
 .rhino-link:focus-visible path { fill: var(--gold-bright); }
+
 @media (hover: hover) and (pointer: fine) {
+  .diff-btn:not(:disabled):hover { border-color: var(--gold-dim); }
+  .diff-btn:not(:disabled):hover::before { opacity: 1; }
+  .play-button:hover { border-color: var(--gold); }
+  .play-button:hover::before { border-color: rgba(212, 160, 41, 0.2); }
+  .submit-button:not(:disabled):hover { background: var(--gold-bright); }
+  .play-again-button:hover { background: var(--gold); color: var(--bg-deep); }
+  .corner-link:hover { color: var(--gold); }
+  .corner-link:hover img { opacity: 1; }
   .rhino-link:hover path { fill: var(--gold-bright); }
 }
