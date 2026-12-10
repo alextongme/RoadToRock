@@ -1,43 +1,54 @@
 # Road to Rock
 
-A classic rock music trivia game. Listen to song clips and name the artist — 10 rounds, 3 strikes, and you're out.
+A classic rock music trivia game. Listen to song clips and name the artist: 10 rounds, 3 strikes, and you're out.
 
 **Live demo: https://alextongme.github.io/RoadToRock/**
 
-![Road to Rock's start screen: the title over concert footage, a name field and three difficulty levels](./images/screenshot.jpg)
+![Road to Rock's start screen: the title in gold over blurred concert footage, a name field and three difficulty levels](./docs/landing.jpg)
 
-## How to Play
+## How to play
 
-1. Enter your name and select a difficulty level
-2. Click the play button to hear a song clip (one listen only!)
-3. Type the artist's name and submit
-4. Get 3 wrong and it's game over — make it through all 10 to win
+1. Enter your name and pick a difficulty level.
+2. Press play to hear a song clip. You get one listen.
+3. Type the artist's name and submit.
+4. Three wrong answers and the game is over. Get through all 10 to win.
 
-## Difficulty Levels
+<p>
+  <img src="./docs/game.jpg" width="49%" alt="A round in progress: score 3, no strikes, a waveform showing how much of the clip is left, and a box to name the artist" />
+  <img src="./docs/result.jpg" width="49%" alt="The result screen: a ticket stub reading Game Over, 3 out of 10, beside tonight's setlist with a tick or a cross for each song" />
+</p>
 
-- **Easy** — Led Zeppelin, Pink Floyd, Rolling Stones, and more household names
-- **Medium** — AC/DC, Jimi Hendrix, The Who, and other devoted-listener picks
-- **Hard** — Cream, Golden Earring, Steppenwolf, and deep cuts for true connoisseurs
+## Difficulty levels
 
-## Tech Stack
+- **Easy:** Led Zeppelin, Pink Floyd, the Rolling Stones and more household names
+- **Medium:** AC/DC, Jimi Hendrix, The Who and other devoted-listener picks
+- **Hard:** Cream, Golden Earring, Steppenwolf and deep cuts for true connoisseurs
 
-- Vanilla JavaScript (ES6+)
-- HTML5 / CSS3
-- HTML5 Audio API
-- No frameworks or dependencies
+## How it works
 
-## Running Locally
+Answers are checked against a hand-written list of spellings for each artist, not a fuzzy match. Every song in [`app.js`](./app.js) carries the names a player might really type, misspellings included (`LYNARD SKYNARD`, `JIMMY HENDRIX`, `ACDC`). The input is trimmed, uppercased and has its spaces collapsed, and a leading "The" is optional either way. A fuzzy matcher could pass a near miss that names a different band, while a list says exactly which answers count, and a missed spelling is a one-line fix.
 
-Just open `index.html` in a browser, or serve with any static file server:
+## Run it locally
+
+No build step and no dependencies. Clone the repository and open `index.html`, or serve the folder:
 
 ```bash
+git clone https://github.com/alextongme/RoadToRock.git && cd RoadToRock
 npx serve .
 ```
 
-## Architecture
+## Built with
 
-See [REVAMP.md](./REVAMP.md) for detailed architecture decisions, design system, and technical tradeoffs.
+Vanilla JavaScript (ES6+), HTML5 and CSS3, with the HTML5 Audio API for the clips. No framework, no dependencies. Hosted on GitHub Pages. [REVAMP.md](./REVAMP.md) covers the architecture decisions, the design system and the tradeoffs.
+
+## Status
+
+Finished and live. First built in October 2016 as a first web development project, rebuilt and restyled in 2026.
 
 ## License
 
 [MIT](./LICENSE) for the code. The song clips and the video footage belong to their owners and are not covered.
+
+---
+
+Built by [Alex Tong](https://alextong.me/?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer).
