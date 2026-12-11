@@ -1485,6 +1485,43 @@ body {
   animation: fadeUp 0.6s var(--ease-out-expo) forwards;
 }
 
+/* ---- Back to alextong.me: a mono label like PLAYER, its arrow in gold.
+   Top left on the landing and result screens, before the logo in a game. ---- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.5rem;
+  margin: -0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.back-arrow {
+  color: var(--gold);
+  letter-spacing: 0;
+  transition: transform 0.3s ease;
+}
+
+.back-link--corner {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+}
+
+.game-lead {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
 /* ---- Corner Links ---- */
 .corner-links {
   position: fixed;
@@ -1539,6 +1576,7 @@ body {
 .submit-button:not(:disabled):focus-visible { background: var(--gold-bright); }
 .play-again-button:focus-visible { background: var(--gold); color: var(--bg-deep); }
 .corner-link:focus-visible { color: var(--gold); }
+.back-link:focus-visible { color: var(--gold); }
 .corner-link:focus-visible img { opacity: 1; }
 .rhino-link:focus-visible path { fill: var(--gold-bright); }
 
@@ -1550,6 +1588,8 @@ body {
   .submit-button:not(:disabled):hover { background: var(--gold-bright); }
   .play-again-button:hover { background: var(--gold); color: var(--bg-deep); }
   .corner-link:hover { color: var(--gold); }
+  .back-link:hover { color: var(--gold); }
+  .back-link:hover .back-arrow { transform: translateX(-3px); }
   .corner-link:hover img { opacity: 1; }
   .rhino-link:hover path { fill: var(--gold-bright); }
 }
