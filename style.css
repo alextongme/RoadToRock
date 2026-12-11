@@ -1063,6 +1063,42 @@ body {
   }
 }
 
+/* Desktop: the title and the gaps scale with the window's
+   height, so the whole landing screen fits without scrolling on a laptop */
+@media (min-width: 641px) {
+  .landing-content {
+    padding-block: clamp(1rem, 3vh, 2rem);
+  }
+
+  .title-accent {
+    margin-bottom: clamp(0.75rem, 2vh, 1.5rem);
+  }
+
+  .title {
+    font-size: clamp(3rem, min(12vw, 14vh), 8rem);
+  }
+
+  .subtitle {
+    margin-top: clamp(0.6rem, 1.5vh, 1.2rem);
+  }
+
+  .title-block {
+    margin-bottom: clamp(1.5rem, 5vh, 3.5rem);
+  }
+
+  .input-group {
+    margin-bottom: clamp(1.25rem, 3.5vh, 2.5rem);
+  }
+
+  .landing-form {
+    padding-bottom: clamp(1rem, 3vh, 3rem);
+  }
+
+  .diff-btn {
+    padding-block: clamp(1rem, 2.5vh, 1.5rem);
+  }
+}
+
 /* Mobile */
 @media (max-width: 640px) {
   .title {

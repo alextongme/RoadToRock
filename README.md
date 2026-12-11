@@ -26,6 +26,8 @@ A classic rock music trivia game. Listen to song clips and name the artist: 10 r
 
 ## How it works
 
+It's a one-page app: a single `index.html` switches between the start, game and result screens, with no page loads in between. On a desktop, each screen fits the window without scrolling, because the title and the spacing scale with the window's height.
+
 Answers are checked against a hand-written list of spellings for each artist, not a fuzzy match. Every song in [`app.js`](./app.js) carries the names a player might really type, misspellings included (`LYNARD SKYNARD`, `JIMMY HENDRIX`, `ACDC`). The input is trimmed, uppercased and has its spaces collapsed, and a leading "The" is optional either way. A fuzzy matcher could pass a near miss that names a different band, while a list says exactly which answers count, and a missed spelling is a one-line fix.
 
 ## Run it locally
