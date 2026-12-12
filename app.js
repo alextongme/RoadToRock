@@ -513,6 +513,9 @@ function endGame() {
   content.style.display = '';
 
   showScreen('result');
+  // Focus was left on the disabled answer field; hand it to Play Again so
+  // the keyboard picks up on the screen that is showing
+  $('#play-again-btn').focus();
 }
 
 // ---- Event listeners ----
