@@ -184,10 +184,18 @@ function validateName() {
   }
 }
 
+// The hint is a status region, so writing its text is what a screen reader
+// announces. It empties again once it has faded out.
+let hintTimer = null;
 function showNameHint() {
   const hint = $('#name-hint');
+  hint.textContent = 'ENTER YOUR NAME FIRST';
   hint.classList.add('show');
-  setTimeout(() => hint.classList.remove('show'), 2000);
+  clearTimeout(hintTimer);
+  hintTimer = setTimeout(() => {
+    hint.classList.remove('show');
+    hintTimer = setTimeout(() => { hint.textContent = ''; }, 300);
+  }, 2000);
 }
 
 // ---- Start game ----

@@ -279,6 +279,7 @@ body {
   letter-spacing: 0.2em;
   color: var(--red);
   margin-top: 0.5rem;
+  min-height: 1lh; /* holds its line while empty, so nothing shifts when it shows */
   opacity: 0;
   transition: opacity 0.3s;
 }

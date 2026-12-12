@@ -39,10 +39,11 @@
       </div>
       <div class="landing-form">
         <div class="input-group">
-          <input type="text" id="player-name" placeholder="YOUR NAME" autocomplete="off" spellcheck="false">
+          <input type="text" id="player-name" placeholder="YOUR NAME" aria-label="Your name" autocomplete="off" spellcheck="false">
           <div class="input-line"></div>
         </div>
-        <div class="name-required-hint" id="name-hint">ENTER YOUR NAME FIRST</div>
+        <!-- Empty until shown: app.js writes the text in, which a screen reader announces -->
+        <div class="name-required-hint" id="name-hint" role="status"></div>
         <div class="difficulty-label">SELECT DIFFICULTY</div>
         <div class="difficulty-buttons">
           <button class="diff-btn" data-difficulty="easy">
@@ -130,9 +131,9 @@
         <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite"></div>
         <form id="answer-form" autocomplete="off">
           <div class="answer-input-wrap">
-            <input type="text" id="answer-input" placeholder="Name the artist..." autocomplete="off" spellcheck="false" disabled>
-            <button type="submit" id="submit-btn" class="submit-button" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <input type="text" id="answer-input" placeholder="Name the artist..." aria-label="Artist" autocomplete="off" spellcheck="false" disabled>
+            <button type="submit" id="submit-btn" class="submit-button" aria-label="Submit answer" disabled>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
