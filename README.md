@@ -9,7 +9,7 @@ A classic rock music trivia game. Listen to song clips and name the artist: 10 r
 ## How to play
 
 1. Enter your name and pick a difficulty level.
-2. Press play to hear a song clip. You get one listen.
+2. Press play to hear a song clip. You can pause it and replay it as often as you like until you answer.
 3. Type the artist's name and submit.
 4. Three wrong answers and the game is over. Get through all 10 to win.
 

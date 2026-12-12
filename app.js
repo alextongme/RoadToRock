@@ -85,7 +85,7 @@ function initWaveform() {
 }
 
 // The bars light up left to right as the clip plays, so they show how much
-// of the one listen is left rather than bouncing for show
+// of the clip is left rather than bouncing for show
 function showClipProgress(fraction) {
   const bars = $$('.wave-bar');
   const lit = Math.round(Math.min(Math.max(fraction, 0), 1) * bars.length);
