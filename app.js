@@ -17,7 +17,7 @@ const SONGS = {
   ],
   medium: [
     { file: './medium/acdc.m4a', name: 'AC/DC', answers: ['AC/DC', 'ACDC', 'AC DC', 'AC-DC'] },
-    { file: './medium/BlueOysterCult.m4a', name: 'Blue Öyster Cult', answers: ['BLUE OYSTER CULT', 'BLUE OISTER CULT', 'BLUE ÖYSTER CULT'] },
+    { file: './medium/BlueOysterCult.m4a', name: 'Blue Öyster Cult', answers: ['BLUE OYSTER CULT', 'BLUE OISTER CULT'] },
     { file: './medium/boston.m4a', answers: ['BOSTON'] },
     { file: './medium/creedence.m4a', answers: ['CREEDENCE CLEARWATER REVIVAL', 'CCR', 'CREEDENCE', 'CREDENCE CLEARWATER REVIVAL', 'CREDENCE'] },
     { file: './medium/jimihendrix.m4a', answers: ['JIMI HENDRIX', 'JIMMY HENDRIX', 'JIMI HENDRICKS', 'JIMMY HENDRICKS', 'HENDRIX'] },
@@ -115,8 +115,15 @@ function shuffle(array) {
 }
 
 // ---- Answer matching ----
+// Accents folded (Ö counts as O), trailing punctuation dropped ("fleetwood
+// mac." counts), uppercased, runs of spaces collapsed to one
 function normalizeAnswer(str) {
-  return str.trim().toUpperCase().replace(/\s+/g, ' ');
+  return str
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\s\p{P}]+$/u, '')
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, ' ');
 }
 
 function checkAnswer(input, acceptedAnswers) {

@@ -45,6 +45,20 @@ describe('answer check', () => {
         assert.equal(normalizeAnswer('  led   zeppelin '), 'LED ZEPPELIN');
     });
 
+    test('folds accents, so "Öyster" matches "OYSTER"', () => {
+        assert.equal(normalizeAnswer('Blue Öyster Cult'), 'BLUE OYSTER CULT');
+        // The same letter typed as O plus a combining umlaut
+        assert.equal(normalizeAnswer('Blue O\u0308yster Cult'), 'BLUE OYSTER CULT');
+    });
+
+    test('drops trailing punctuation but keeps it inside a name', () => {
+        assert.equal(checkAnswer('fleetwood mac.', ['FLEETWOOD MAC']), true);
+        assert.equal(checkAnswer('The Who?! ', ['WHO']), true);
+        assert.equal(normalizeAnswer('ac/dc'), 'AC/DC');
+        assert.equal(normalizeAnswer('Derek & the Dominos'), 'DEREK & THE DOMINOS');
+        assert.equal(checkAnswer('...', ['KANSAS']), false);
+    });
+
     test('accepts any listed spelling, in any case', () => {
         const answers = ['LYNYRD SKYNYRD', 'LYNARD SKYNARD'];
         assert.equal(checkAnswer('lynyrd skynyrd', answers), true);
