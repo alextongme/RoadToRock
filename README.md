@@ -2,7 +2,7 @@
 
 A classic rock music trivia game. Listen to song clips and name the artist: 10 rounds, 3 strikes, and you're out.
 
-**Live demo: https://alextongme.github.io/RoadToRock/**
+**Live demo: [alextong.me/road-to-rock](https://alextong.me/road-to-rock?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer)**
 
 ![Road to Rock's start screen: the title in gold over blurred concert footage, a name field and three difficulty levels](./docs/landing.jpg)
 
@@ -41,7 +41,7 @@ npx serve .
 
 ## Built with
 
-Vanilla JavaScript (ES6+), HTML5 and CSS3, with the HTML5 Audio API for the clips. No framework, no dependencies. Hosted on GitHub Pages. [REVAMP.md](./REVAMP.md) covers the architecture decisions, the design system and the tradeoffs.
+Vanilla JavaScript (ES6+), HTML5 and CSS3, with the HTML5 Audio API for the clips. No framework, no dependencies. Hosted on Vercel and played at alextong.me/road-to-rock, which frames it. [REVAMP.md](./REVAMP.md) covers the architecture decisions, the design system and the tradeoffs.
 
 ## Status
 
