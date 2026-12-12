@@ -140,6 +140,11 @@ function getDisplayName(song) {
   ).join(' ');
 }
 
+// Reduced motion: the background footage holds still on its poster frame
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 // ---- Screen transitions ----
 function showScreen(name) {
   Object.values(screens).forEach(s => s.classList.remove('active'));
@@ -163,7 +168,7 @@ function showScreen(name) {
   } else if (name === 'game') {
     introVid.classList.add('hidden');
     gameVid.classList.remove('hidden');
-    gameVid.play().catch(() => {});
+    if (!prefersReducedMotion()) gameVid.play().catch(() => {});
   } else if (name === 'result') {
     introVid.classList.add('hidden');
     gameVid.classList.remove('hidden');
@@ -491,9 +496,9 @@ function endGame() {
     setlist.appendChild(row);
   });
 
-  // Swap video on win
+  // Swap video on win (not under reduced motion)
   const gameVid = $('#gamevid');
-  if (won) {
+  if (won && !prefersReducedMotion()) {
     gameVid.src = 'willywonka.webm';
     gameVid.currentTime = 0;
     gameVid.muted = false;
@@ -521,6 +526,13 @@ function endGame() {
 // ---- Event listeners ----
 document.addEventListener('DOMContentLoaded', () => {
   initWaveform();
+
+  // Both videos autoplay from their attributes. Pausing before they start
+  // cancels that, so under reduced motion the poster frames stay.
+  if (prefersReducedMotion()) {
+    $('#bgvid').pause();
+    $('#gamevid').pause();
+  }
 
   // Disable buttons initially
   $$('.diff-btn').forEach(b => b.disabled = true);
