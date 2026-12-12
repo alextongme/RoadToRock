@@ -287,6 +287,36 @@ function loadRound() {
     $('.waveform').classList.remove('active');
     $('.play-text').textContent = 'REPLAY';
   });
+  // A missing file, a network error or a format the browser can't play
+  audio.addEventListener('error', () => skipRound(audio));
+}
+
+// ---- Skip a round whose clip failed: no answer, no strike ----
+function skipRound(audio) {
+  if (state.currentAudio !== audio || state.hasSubmitted) return;
+  state.hasSubmitted = true;
+
+  audio.pause();
+  state.isPlaying = false;
+  $('#play-btn').classList.remove('is-playing');
+  $('#play-btn').disabled = true;
+  $('.waveform').classList.remove('active');
+  $('#answer-input').disabled = true;
+  $('#submit-btn').disabled = true;
+
+  state.results.push('skipped');
+
+  const feedback = $('#answer-feedback');
+  feedback.className = 'answer-feedback show skipped';
+  feedback.textContent = 'The clip failed to load. Skipped, no strike.';
+
+  const progressPct = ((state.round + 1) / TOTAL_ROUNDS) * 100;
+  $('#progress-fill').style.width = progressPct + '%';
+  const marker = $(`.progress-marker[data-index="${state.round}"]`);
+  if (marker) marker.classList.add('answered');
+
+  state.round++;
+  setTimeout(loadRound, 1600);
 }
 
 // ---- Play/Pause/Replay audio ----
@@ -303,8 +333,12 @@ function toggleAudio() {
     $('.waveform').classList.remove('active');
     $('.play-text').textContent = 'PLAY';
   } else {
-    // Play or resume
-    state.currentAudio.play();
+    // Play or resume. A pause before playback starts also rejects the
+    // promise (AbortError); that is not a failed clip.
+    const audio = state.currentAudio;
+    audio.play().catch((err) => {
+      if (err.name !== 'AbortError') skipRound(audio);
+    });
     state.isPlaying = true;
     state.hasPlayed = true;
     playBtn.classList.add('is-playing');
@@ -393,6 +427,10 @@ function submitAnswer() {
 }
 
 // ---- End game ----
+// What the setlist shows for each round, and what a screen reader hears
+const SETLIST_MARKS = { correct: '✓', wrong: '✗', skipped: '–' };
+const SETLIST_SAID = { correct: ', got it', wrong: ', missed', skipped: ', skipped, the clip failed to load' };
+
 function endGame() {
   // Stop any playing audio
   if (state.currentAudio) {
@@ -437,10 +475,10 @@ function endGame() {
     const mark = document.createElement('span');
     mark.className = 'setlist-mark';
     mark.setAttribute('aria-hidden', 'true');
-    mark.textContent = result === 'correct' ? '✓' : '✗';
+    mark.textContent = SETLIST_MARKS[result];
     const said = document.createElement('span');
     said.className = 'visually-hidden';
-    said.textContent = result === 'correct' ? ', got it' : ', missed';
+    said.textContent = SETLIST_SAID[result];
     row.append(num, artist, mark, said);
     setlist.appendChild(row);
   });
