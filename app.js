@@ -17,7 +17,7 @@ const SONGS = {
   ],
   medium: [
     { file: './medium/acdc.m4a', name: 'AC/DC', answers: ['AC/DC', 'ACDC', 'AC DC', 'AC-DC'] },
-    { file: './medium/BlueOysterCult.m4a', name: 'Blue Öyster Cult', answers: ['BLUE OYSTER CULT', 'BLUE OISTER CULT', 'BLUE OYSTER CULT'] },
+    { file: './medium/BlueOysterCult.m4a', name: 'Blue Öyster Cult', answers: ['BLUE OYSTER CULT', 'BLUE OISTER CULT', 'BLUE ÖYSTER CULT'] },
     { file: './medium/boston.m4a', answers: ['BOSTON'] },
     { file: './medium/creedence.m4a', answers: ['CREEDENCE CLEARWATER REVIVAL', 'CCR', 'CREEDENCE', 'CREDENCE CLEARWATER REVIVAL', 'CREDENCE'] },
     { file: './medium/jimihendrix.m4a', answers: ['JIMI HENDRIX', 'JIMMY HENDRIX', 'JIMI HENDRICKS', 'JIMMY HENDRICKS', 'HENDRIX'] },
