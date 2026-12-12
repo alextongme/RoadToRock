@@ -41,7 +41,7 @@ npx serve .
 
 ## Built with
 
-Vanilla JavaScript (ES6+), HTML5 and CSS3, with the HTML5 Audio API for the clips. No framework, no dependencies. Hosted on Vercel and played at alextong.me/road-to-rock, which frames it. [REVAMP.md](./REVAMP.md) covers the architecture decisions, the design system and the tradeoffs.
+Vanilla JavaScript (ES6+), HTML5 and CSS3, with the HTML5 Audio API for the clips. No framework, no dependencies. Hosted on Vercel and played at alextong.me/road-to-rock, which frames it.
 
 ## Status
 
