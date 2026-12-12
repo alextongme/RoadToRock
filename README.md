@@ -1,5 +1,7 @@
 # Road to Rock
 
+[![CI](https://github.com/alextongme/RoadToRock/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/alextongme/RoadToRock/actions/workflows/ci.yml)
+
 A classic rock music trivia game. Listen to song clips and name the artist: 10 rounds, 3 strikes, and you're out.
 
 **Live demo: [alextong.me/road-to-rock](https://alextong.me/road-to-rock?utm_source=github&utm_medium=bio&utm_campaign=evergreen&utm_content=footer)**
@@ -38,6 +40,14 @@ No build step and no dependencies. Clone the repository and open `index.html`, o
 git clone https://github.com/alextongme/RoadToRock.git && cd RoadToRock
 npx serve .
 ```
+
+## Tests
+
+```
+node --test tests/*.test.js
+```
+
+The tests check the song list (ten songs per level, every clip file present with the exact letter case, every answer stored the way the check compares it, and the name the game shows for each band accepted as an answer) and the answer check itself. They load `app.js` unchanged in a Node sandbox and need no dependencies. CI runs them on Node 24.
 
 ## Built with
 
