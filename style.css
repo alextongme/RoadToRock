@@ -1265,8 +1265,9 @@ body {
     font-size: 0.8rem;
   }
 
+  /* top padding keeps EST. 2016 clear of the Back link in the corner */
   .landing-content {
-    padding: 1rem;
+    padding: 3.25rem 1rem 1rem;
   }
 
   .input-group {
@@ -1419,6 +1420,28 @@ body {
   /* keep the submit button clear of the corner links */
   .answer-zone {
     max-width: 380px;
+  }
+
+  /* Score beside the play button, so a whole round (answer box included)
+     fits a phone held sideways without scrolling */
+  .game-body {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    column-gap: 2.5rem;
+    row-gap: 0.75rem;
+  }
+
+  .answer-zone {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  /* No room for the corner links beside the answer box: they step aside
+     while a round is on screen and come back on the landing and result screens */
+  body:has(#game.active) .corner-links {
+    display: none;
   }
 
   .result-title {
@@ -1592,4 +1615,37 @@ body {
   .back-link:hover .back-arrow { transform: translateX(-3px); }
   .corner-link:hover img { opacity: 1; }
   .rhino-link:hover path { fill: var(--gold-bright); }
+}
+
+/* These come after the base .corner-links rule above so they win over it
+   (a media query adds no weight, only source order decides) */
+/* Phones: the corner links move to the top right, level with Back, where
+   they no longer cover the difficulty buttons; mid-round the game header
+   needs that corner, so they step aside until the result screen */
+@media (max-width: 640px) {
+  .corner-links {
+    top: 1rem;
+    bottom: auto;
+  }
+
+  body:has(#game.active) .corner-links {
+    display: none;
+  }
+}
+
+/* Wider screens held sideways keep them at the bottom: each screen ends with
+   room for them, so scrolling to the bottom never leaves a button underneath */
+/* Short screens: the result ticket starts below the Back row instead of
+   touching it */
+@media (max-height: 500px) {
+  #result.screen {
+    padding-top: 3rem;
+  }
+}
+
+@media (min-width: 641px) and (max-height: 500px) {
+  #landing.screen,
+  #result.screen {
+    padding-bottom: 3.5rem;
+  }
 }
