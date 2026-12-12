@@ -279,6 +279,7 @@ body {
   letter-spacing: 0.2em;
   color: var(--red);
   margin-top: 0.5rem;
+  min-height: 1lh; /* holds its line while empty, so nothing shifts when it shows */
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -1243,7 +1244,6 @@ body {
     margin: -8px;
   }
 
-  .corner-link img,
   .corner-link svg {
     width: 24px;
     height: 24px;
@@ -1503,11 +1503,6 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg-deep); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
-/* ---- Transition utilities ---- */
-.screen-enter {
-  animation: fadeUp 0.6s var(--ease-out-expo) forwards;
-}
-
 /* ---- Back to alextong.me: a mono label like PLAYER, its arrow in gold.
    Top left on the landing and result screens, before the logo in a game. ---- */
 .back-link {
@@ -1567,14 +1562,6 @@ body {
   text-decoration: none;
 }
 
-.corner-link img {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
-}
-
 /* Rhino home link: on hover it changes colour and grazes (the head dips,
    chews twice and comes back up, the same move as on alextong.me). The graze
    is the <animate> inside the path, started from JS on mouse hover only and
@@ -1600,7 +1587,6 @@ body {
 .play-again-button:focus-visible { background: var(--gold); color: var(--bg-deep); }
 .corner-link:focus-visible { color: var(--gold); }
 .back-link:focus-visible { color: var(--gold); }
-.corner-link:focus-visible img { opacity: 1; }
 .rhino-link:focus-visible path { fill: var(--gold-bright); }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1613,7 +1599,6 @@ body {
   .corner-link:hover { color: var(--gold); }
   .back-link:hover { color: var(--gold); }
   .back-link:hover .back-arrow { transform: translateX(-3px); }
-  .corner-link:hover img { opacity: 1; }
   .rhino-link:hover path { fill: var(--gold-bright); }
 }
 
