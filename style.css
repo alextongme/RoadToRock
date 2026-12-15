@@ -110,6 +110,158 @@ body {
   background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
 }
 
+/* ---- Stage lights: on a right answer two gold beams swing in from the
+   rig, cross over the middle of the stage and go out, and the whole room
+   takes a warm wash. They sit over the footage and behind the screens; the
+   game card catches the same light on its own background (.game-body.lit),
+   under its text and controls. Everything fades up once and down once, so
+   nothing strobes. ---- */
+.stage-lights {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The wash: the room lit from the rig */
+.stage-lights::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 85% 70% at 50% 0%,
+    rgba(240, 192, 64, 0.5) 0%,
+    rgba(212, 160, 41, 0.2) 45%,
+    rgba(212, 160, 41, 0) 75%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.beam {
+  position: absolute;
+  top: -14vh;
+  width: 80vmax;
+  height: 170vh;
+  margin-left: -40vmax;
+  transform-origin: 50% 0;
+  filter: blur(9px);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+/* The cones are cut on inner layers so the blur above softens their edges
+   (a filter runs before its own element's clip-path): a wide soft cone,
+   and a narrow hot core down its middle */
+.beam::before,
+.beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.beam::before {
+  background: linear-gradient(to bottom,
+    rgba(255, 226, 140, 0.9) 0%,
+    rgba(240, 192, 64, 0.6) 35%,
+    rgba(212, 160, 41, 0.3) 75%,
+    rgba(212, 160, 41, 0.12) 100%);
+  clip-path: polygon(48.5% 0, 51.5% 0, 72% 100%, 28% 100%);
+}
+
+.beam::after {
+  background: linear-gradient(to bottom,
+    rgba(255, 244, 200, 0.95) 0%,
+    rgba(255, 226, 140, 0.55) 50%,
+    rgba(240, 192, 64, 0.15) 100%);
+  clip-path: polygon(49.4% 0, 50.6% 0, 57% 100%, 43% 100%);
+}
+
+.beam--left { left: 20%; transform: rotate(18deg); }
+.beam--right { left: 80%; transform: rotate(-18deg); }
+
+.stage-lights.sweep::before { animation: stageWash 1.9s ease-in-out both; }
+.stage-lights.sweep .beam--left { animation: beamSweepLeft 1.9s cubic-bezier(0.4, 0, 0.3, 1) both; }
+.stage-lights.sweep .beam--right { animation: beamSweepRight 1.9s cubic-bezier(0.4, 0, 0.3, 1) both; }
+
+/* Each beam starts pointing out at its own wing and ends pointing across
+   the stage at the other, so the two cross over the middle */
+@keyframes beamSweepLeft {
+  0%   { opacity: 0; transform: rotate(18deg); }
+  14%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: rotate(-56deg); }
+}
+
+@keyframes beamSweepRight {
+  0%   { opacity: 0; transform: rotate(-18deg); }
+  14%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: rotate(56deg); }
+}
+
+@keyframes stageWash {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* The card is nearly opaque, so the beams behind it would vanish in the
+   middle of the stage. Instead its own background takes two bands of the
+   same light, crossing as the beams do, and its edge glows. Backgrounds
+   paint under the card's text and controls. */
+.game-body.lit {
+  animation: cardLit 1.9s cubic-bezier(0.4, 0, 0.3, 1) both;
+  background-image:
+    linear-gradient(112deg, rgba(240, 192, 64, 0) 38%, rgba(255, 226, 140, 0.34) 50%, rgba(240, 192, 64, 0) 62%),
+    linear-gradient(68deg, rgba(240, 192, 64, 0) 38%, rgba(255, 226, 140, 0.34) 50%, rgba(240, 192, 64, 0) 62%);
+  background-size: 320% 100%, 320% 100%;
+  background-repeat: no-repeat;
+}
+
+@keyframes cardLit {
+  0% {
+    background-position: 100% 0, 0% 0;
+    border-color: var(--border);
+    box-shadow: 0 0 0 rgba(240, 192, 64, 0);
+  }
+  45% {
+    border-color: var(--gold);
+    box-shadow: 0 0 70px rgba(240, 192, 64, 0.38);
+  }
+  70% {
+    border-color: var(--gold);
+    box-shadow: 0 0 70px rgba(240, 192, 64, 0.38);
+  }
+  100% {
+    background-position: 0% 0, 100% 0;
+    border-color: var(--border);
+    box-shadow: 0 0 0 rgba(240, 192, 64, 0);
+  }
+}
+
+/* ---- House lights: on the third strike the room goes dark, then comes
+   back up on the ticket. One dim down, one fade up. ---- */
+.house-lights {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background: #000;
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+
+.house-lights.cut {
+  opacity: 1;
+  transition: opacity 0.32s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-lights, .house-lights { display: none; }
+  .game-body.lit { animation: none; background-image: none; }
+}
+
 /* ---- Screen System ---- */
 .screen {
   position: fixed;
@@ -620,6 +772,14 @@ body {
 
 .answer-feedback.wrong {
   color: var(--red-glow);
+}
+
+/* A clip that failed to load: no strike, so neither green nor red */
+.answer-feedback.skipped {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
 
 .answer-input-wrap {
