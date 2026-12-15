@@ -152,6 +152,37 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+// ---- Stage lights and house lights (decoration, none under reduced motion) ----
+// Two beams sweep the room once on a right answer
+function sweepStageLights() {
+  const lights = $('.stage-lights');
+  if (!lights || prefersReducedMotion()) return;
+  // The game card catches the same light on its own background
+  const card = $('.game-body');
+  lights.classList.remove('sweep');
+  if (card) card.classList.remove('lit');
+  void lights.offsetWidth; // restart the animation if one is still running
+  lights.classList.add('sweep');
+  if (card) card.classList.add('lit');
+}
+
+// The third strike: the room goes dark just before the result screen, and
+// endGame brings the lights back up on the ticket
+let houseLightsTimer = null;
+function cutHouseLights() {
+  const house = $('.house-lights');
+  if (!house || prefersReducedMotion()) return;
+  clearTimeout(houseLightsTimer);
+  houseLightsTimer = setTimeout(() => house.classList.add('cut'), 1150);
+}
+
+function raiseHouseLights(delay) {
+  const house = $('.house-lights');
+  if (!house) return;
+  clearTimeout(houseLightsTimer);
+  houseLightsTimer = setTimeout(() => house.classList.remove('cut'), delay);
+}
+
 // ---- Screen transitions ----
 function showScreen(name) {
   Object.values(screens).forEach(s => s.classList.remove('active'));
@@ -239,6 +270,7 @@ function startGame(difficulty) {
   $('#progress-fill').style.width = '0%';
   initProgressMarkers();
 
+  raiseHouseLights(0);
   showScreen('game');
   loadRound();
 }
@@ -417,6 +449,10 @@ function submitAnswer() {
     if (pip) pip.classList.add('active');
   }
 
+  // Stage lights on a right answer; house lights out on the last strike
+  if (isCorrect) sweepStageLights();
+  else if (state.strikes >= MAX_STRIKES) cutHouseLights();
+
   // Show feedback
   const feedback = $('#answer-feedback');
   feedback.className = 'answer-feedback show ' + (isCorrect ? 'correct' : 'wrong');
@@ -459,6 +495,9 @@ function endGame() {
   }
 
   const won = state.strikes < MAX_STRIKES;
+
+  // If the house lights were cut, bring them back up on the result
+  raiseHouseLights(200);
 
   $('#ticket-level').textContent = state.difficulty.toUpperCase();
   const titleEl = $('#result-title');
