@@ -1783,8 +1783,14 @@ body {
 
 /* Narrow phones: in a game the word would push the logo onto two lines and
    into the score, so Back is the arrow alone; screen readers still hear
-   where it goes */
+   where it goes. The arrow alone still gets a full-size tap target */
 @media (max-width: 399px) {
+  .game-lead .back-link {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
+  }
+
   .game-lead .back-word {
     position: absolute;
     width: 1px;
