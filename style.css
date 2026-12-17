@@ -1781,6 +1781,20 @@ body {
   }
 }
 
+/* Narrow phones: in a game the word would push the logo onto two lines and
+   into the score, so Back is the arrow alone; screen readers still hear
+   where it goes */
+@media (max-width: 399px) {
+  .game-lead .back-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 /* Wider screens held sideways keep them at the bottom: each screen ends with
    room for them, so scrolling to the bottom never leaves a button underneath */
 /* Short screens: the result ticket starts below the Back row instead of
